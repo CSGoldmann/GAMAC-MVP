@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+
+/* Identidad visual común de HortiNexo (nombre provisional) — GAMAC. */
+@theme {
+  --color-leaf: #2f6b3a;
+  --color-leaf-hover: #25562e;
+  --color-leaf-soft: #e8f0e9;
+  --color-tomato: #c8553d;
+  --color-canvas: #faf8f3;
+  --color-surface: #ffffff;
+  --color-ink: #1f2a1f;
+  --color-ink-muted: #5b665b;
+  --color-line: #e3e0d6;
+  --color-line-strong: #b9b5a8;
+  --color-success: #2f6b3a;
+  --color-success-soft: #edf5ee;
+  --color-warning: #b7791f;
+  --color-warning-soft: #fdf6e8;
+  --color-error: #b42318;
+  --color-error-soft: #fdeceb;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+}
+
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+/* Foco visible y de alto contraste para teclado (WCAG 2.4.7 / 2.4.11). */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-tomato);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+a {
+  color: var(--color-leaf);
+}
+
+summary {
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

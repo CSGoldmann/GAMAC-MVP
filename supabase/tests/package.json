@@ -1,0 +1,14 @@
+{
+  "name": "@hortinexo/db-tests",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pruebas de RLS y RPC de HortiNexo sobre PGlite (Postgres en WASM) con un stub de Supabase",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.0",
+    "vitest": "^5.1.2"
+  }
+}

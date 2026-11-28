@@ -1,0 +1,145 @@
+{
+  "importer_version": "odepa-import/1.1.0",
+  "schema_version": "odepa-mayoristas-v1",
+  "generated_at": "2026-11-27T21:39:23.767Z",
+  "decision": {
+    "status": "validated",
+    "publishes": true,
+    "errors": [],
+    "warnings": []
+  },
+  "source": {
+    "source_url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/580beca0-e87e-4dd4-9e8a-0bd92773f4a6/download/precio_mayorista_fruta-hortaliza_2026.csv",
+    "resource_id": "580beca0-e87e-4dd4-9e8a-0bd92773f4a6",
+    "license": "Creative Commons Attribution (cc-by)",
+    "license_url": "http://www.opendefinition.org/licenses/cc-by",
+    "downloaded_at": "2026-11-27T17:49:59.000Z",
+    "source_last_modified": "2026-11-20T23:00:16.006590Z"
+  },
+  "file": {
+    "file_name": "precio_mayorista_fruta-hortaliza_2026.csv",
+    "sha256": "f9433fc3b8ca4e1a145bf55e8c56768a7f5520c42fc2dc9d23dc1ccc116346c3",
+    "md5": "8c3ee694f5e7cb330dc4fafd0924b390",
+    "size": 37374513,
+    "encoding": "utf-8",
+    "bom": true,
+    "delimiter": ",",
+    "line_ending": "CRLF",
+    "columns": [
+      "Fecha",
+      "ID region",
+      "Region",
+      "Mercado",
+      "Subsector",
+      "Producto",
+      "Variedad / Tipo",
+      "Calidad",
+      "Unidad de comercializacion",
+      "Origen",
+      "Volumen",
+      "Precio minimo",
+      "Precio maximo",
+      "Precio promedio"
+    ]
+  },
+  "filters": {
+    "only_mapped": true,
+    "subsectors": [],
+    "markets": [],
+    "products": [],
+    "since": "2026-09-26",
+    "until": null,
+    "last_weeks": 8,
+    "product_map_version": 2
+  },
+  "counts": {
+    "data_rows": 167725,
+    "valid_rows": 167725,
+    "quarantined_rows": 0,
+    "duplicates_in_file": 0,
+    "key_collisions": 0,
+    "in_scope_valid": 13573,
+    "in_scope_quarantined": 0,
+    "in_scope_mapped": 13573,
+    "in_scope_unmapped": 0,
+    "in_scope_with_kg_per_unit": 6618
+  },
+  "dates": {
+    "file_min": "2026-01-02",
+    "file_max": "2026-11-20",
+    "scope_min": "2026-09-28",
+    "scope_max": "2026-11-20"
+  },
+  "products": {
+    "mapped": {
+      "Acelga": 391,
+      "Ají": 377,
+      "Ajo": 526,
+      "Apio": 387,
+      "Arveja Verde": 97,
+      "Betarraga": 517,
+      "Brócoli": 586,
+      "Cebolla": 1220,
+      "Choclo": 188,
+      "Cilantro": 328,
+      "Coliflor": 522,
+      "Espinaca": 206,
+      "Haba": 241,
+      "Lechuga": 1694,
+      "Papa": 876,
+      "Pepino ensalada": 400,
+      "Perejil": 248,
+      "Pimiento": 1083,
+      "Poroto verde": 200,
+      "Repollo": 713,
+      "Tomate": 1457,
+      "Zanahoria": 514,
+      "Zapallo": 387,
+      "Zapallo italiano": 415
+    },
+    "unmapped": {}
+  },
+  "quarantine_reasons": {},
+  "quarantine_sample": [],
+  "outputs": {
+    "sql": [
+      {
+        "path": "data/odepa/sql/odepa_f9433fc3_part01.sql",
+        "rows": 2500,
+        "sha256": "59a3f82cc9ded8400239a9b8009339e443ce29d3b4cd0d6adc4cd7b825ffa4f2"
+      },
+      {
+        "path": "data/odepa/sql/odepa_f9433fc3_part02.sql",
+        "rows": 2500,
+        "sha256": "a8c9cd42f7e90624e4a84e2aea6d22c5db9fb2de2373db4e3b1330e5b8ce05bb"
+      },
+      {
+        "path": "data/odepa/sql/odepa_f9433fc3_part03.sql",
+        "rows": 2500,
+        "sha256": "16ab658d1f1903b7d424f7f3f8b92b95567eeb433b03a549dd175d221181b50a"
+      },
+      {
+        "path": "data/odepa/sql/odepa_f9433fc3_part04.sql",
+        "rows": 2500,
+        "sha256": "e183151e5565bb6e09a6a41a03ed797b39c6a472e99f628f304b76b019c68141"
+      },
+      {
+        "path": "data/odepa/sql/odepa_f9433fc3_part05.sql",
+        "rows": 2500,
+        "sha256": "4aa9788018bbd51d25e4c4a34ba32ccbba67fcb935031e76b747ad4de9b86d6a"
+      },
+      {
+        "path": "data/odepa/sql/odepa_f9433fc3_part06.sql",
+        "rows": 1073,
+        "sha256": "34d6901f48e3378f8e84f5a500be8f23440842d86be9ff06741055394f8b9fb1"
+      }
+    ],
+    "report": "data/odepa/sql/odepa_f9433fc3.report.json",
+    "subset": {
+      "path": "data/odepa/odepa_hortalizas_catalogo_ultimas8semanas.csv",
+      "rows": 13573,
+      "sha256": "f3c41d8c1f4abd53416325a4a320e42df92a1b2eecb973077ffc051875360445",
+      "bytes": 3132777
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "hortinexo",
+  "private": true,
+  "description": "GAMAC · HortiNexo (nombre provisional) — tres MVP conectados: web del productor, app Offline-First y portal de empresas compradoras",
+  "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "pnpm -r --if-present test",
+    "test:domain": "pnpm --filter @hortinexo/domain test",
+    "test:db": "pnpm --filter @hortinexo/db-tests test",
+    "build:webs": "pnpm --filter productor-web --filter empresas-web build",
+    "sync:mobile-domain": "node scripts/sync-mobile-domain.mjs",
+    "db:bundle": "node scripts/bundle-sql.mjs",
+    "odepa:fetch": "node scripts/odepa/fetch.mjs",
+    "odepa:import": "node scripts/odepa/import.mjs",
+    "check:mobile-domain": "node scripts/sync-mobile-domain.mjs --check"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.119.2"
+  }
+}

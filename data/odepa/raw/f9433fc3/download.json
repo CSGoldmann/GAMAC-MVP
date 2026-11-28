@@ -1,0 +1,15 @@
+{
+  "source": "ODEPA",
+  "resource_id": "580beca0-e87e-4dd4-9e8a-0bd92773f4a6",
+  "source_url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/580beca0-e87e-4dd4-9e8a-0bd92773f4a6/download/precio_mayorista_fruta-hortaliza_2026.csv",
+  "file_name": "precio_mayorista_fruta-hortaliza_2026.csv",
+  "archived_as": "precio_mayorista_fruta-hortaliza_2026.csv.gz",
+  "downloaded_at": "2026-11-27T17:49:59Z",
+  "sha256": "f9433fc3b8ca4e1a145bf55e8c56768a7f5520c42fc2dc9d23dc1ccc116346c3",
+  "md5": "8c3ee694f5e7cb330dc4fafd0924b390",
+  "size": 37374513,
+  "ckan_last_modified": "2026-11-20T23:00:16.006590",
+  "resource_show": "../../metadata/resource_show.json",
+  "package_show": "../../metadata/package_show.json",
+  "_note": "Descarga original del 2026-11-27T17:49:59Z. El archivo se volvió a descargar el mismo día a las 21:35 UTC (18:35 hora de Chile) para archivarlo comprimido (gzip -9 -n): sha256 y md5 idénticos, así que el linaje conserva la fecha de la primera descarga."
+}

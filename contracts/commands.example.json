@@ -1,0 +1,224 @@
+{
+  "_comment": "Ejemplo FICTICIO (15.3) del lote de comandos offline tal como se envía a la RPC public.sync_push. IDs solo de ejemplo. Llamada: supabase.rpc('sync_push', { p_organization_id, p_device_id, p_operations }). Decimales como cadenas; importes CLP enteros. El servidor recalcula totales: line_total_clp y total_clp del cliente son informativos.",
+  "request": {
+    "p_organization_id": "d0000000-0000-4000-8000-000000000002",
+    "p_device_id": "19a9981d-55b6-4dfe-b3bd-c5782c89b7a1",
+    "p_operations": [
+      {
+        "operation_id": "5b0a5b8e-2f43-4f8e-9a0e-1b1c8c6a0001",
+        "schema_version": 1,
+        "command": "upsert_contact",
+        "entity_id": "368860f5-7386-481b-aec2-df18f2d0be70",
+        "base_version": 0,
+        "depends_on": [],
+        "payload": { "name": "Cliente DEMO Feria Libre", "phone": "+56 9 0000 0000", "notes": "DEMO" }
+      },
+      {
+        "operation_id": "d0e1c090-29db-4058-a932-600e30f9e763",
+        "schema_version": 1,
+        "command": "create_sale",
+        "entity_id": "b4d27ebf-28be-4dca-b786-87034a089e6d",
+        "base_version": 0,
+        "depends_on": ["5b0a5b8e-2f43-4f8e-9a0e-1b1c8c6a0001"],
+        "payload": {
+          "occurred_on": "2026-11-26",
+          "due_on": "2026-12-03",
+          "currency": "CLP",
+          "contact_id": "368860f5-7386-481b-aec2-df18f2d0be70",
+          "lines": [
+            {
+              "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+              "product_id": "10000000-0000-4000-8000-000000000001",
+              "quantity": "200.0000",
+              "unit": "kg",
+              "unit_price_clp": "600.0000",
+              "line_total_clp": 120000
+            }
+          ],
+          "total_clp": 120000,
+          "tax_treatment": "not_specified",
+          "source": "mobile",
+          "client_recorded_at": "2026-11-26T14:03:11Z"
+        }
+      },
+      {
+        "operation_id": "8f14e45f-ceea-467a-9575-6a1f1c0b0003",
+        "schema_version": 1,
+        "command": "create_settlement",
+        "entity_id": "c9f0f895-fb98-4b91-a5b0-2e3f4a5b0004",
+        "base_version": 0,
+        "depends_on": ["d0e1c090-29db-4058-a932-600e30f9e763"],
+        "payload": {
+          "document_id": "b4d27ebf-28be-4dca-b786-87034a089e6d",
+          "kind": "receipt",
+          "occurred_on": "2026-11-26",
+          "amount_clp": 50000,
+          "method": "cash"
+        }
+      },
+      {
+        "operation_id": "45c48cce-2e2d-4fbd-8a6a-0f1e2d3c0005",
+        "schema_version": 1,
+        "command": "create_expense",
+        "entity_id": "d3d94468-02a4-4325-9a7c-6e2b1a0c0006",
+        "base_version": 0,
+        "depends_on": [],
+        "payload": {
+          "occurred_on": "2026-11-25",
+          "counterparty_name": "Agroinsumos DEMO",
+          "category": "fertilizantes",
+          "tax_treatment": "included",
+          "source": "mobile",
+          "lines": [{ "concept": "Fertilizante DEMO", "quantity": "1", "unit": "unidad", "unit_price_clp": "35000" }]
+        }
+      }
+    ]
+  },
+  "response": {
+    "results": [
+      {
+        "operation_id": "5b0a5b8e-2f43-4f8e-9a0e-1b1c8c6a0001",
+        "command": "upsert_contact",
+        "entity_id": "368860f5-7386-481b-aec2-df18f2d0be70",
+        "status": "accepted",
+        "server_version": 1
+      },
+      {
+        "operation_id": "d0e1c090-29db-4058-a932-600e30f9e763",
+        "command": "create_sale",
+        "entity_id": "b4d27ebf-28be-4dca-b786-87034a089e6d",
+        "status": "accepted",
+        "server_version": 1,
+        "total_clp": 120000
+      },
+      {
+        "operation_id": "8f14e45f-ceea-467a-9575-6a1f1c0b0003",
+        "command": "create_settlement",
+        "entity_id": "c9f0f895-fb98-4b91-a5b0-2e3f4a5b0004",
+        "status": "accepted",
+        "server_version": 1,
+        "settlement_status": "applied",
+        "balance_clp": 70000
+      },
+      {
+        "operation_id": "45c48cce-2e2d-4fbd-8a6a-0f1e2d3c0005",
+        "command": "create_expense",
+        "entity_id": "d3d94468-02a4-4325-9a7c-6e2b1a0c0006",
+        "status": "accepted",
+        "server_version": 1,
+        "total_clp": 35000
+      }
+    ],
+    "server_time": "2026-11-26T18:00:00.123456+00:00"
+  },
+  "other_result_examples": {
+    "duplicate": {
+      "operation_id": "d0e1c090-29db-4058-a932-600e30f9e763",
+      "command": "create_sale",
+      "entity_id": "b4d27ebf-28be-4dca-b786-87034a089e6d",
+      "status": "duplicate",
+      "original_status": "accepted",
+      "server_version": 1,
+      "total_clp": 120000
+    },
+    "rejected_key_reused": {
+      "operation_id": "d0e1c090-29db-4058-a932-600e30f9e763",
+      "command": "create_sale",
+      "entity_id": "b4d27ebf-28be-4dca-b786-87034a089e6d",
+      "status": "rejected",
+      "code": "IDEMPOTENCY_KEY_REUSED",
+      "message": "Este identificador de operación ya se usó con otro contenido; no se aplicó.",
+      "retryable": false
+    },
+    "dependency_pending": {
+      "operation_id": "8f14e45f-ceea-467a-9575-6a1f1c0b0003",
+      "command": "create_settlement",
+      "entity_id": "c9f0f895-fb98-4b91-a5b0-2e3f4a5b0004",
+      "status": "dependency_pending",
+      "code": "DEPENDENCY_PENDING",
+      "message": "Esperando una operación previa (d0e1c090-29db-4058-a932-600e30f9e763).",
+      "depends_on": "d0e1c090-29db-4058-a932-600e30f9e763",
+      "retryable": true
+    },
+    "rejected_validation": {
+      "operation_id": "1679091c-5a88-4faf-9fb1-a1b2c3d40007",
+      "command": "create_sale",
+      "entity_id": "e4da3b7f-bbce-4345-9777-2b0674a30008",
+      "status": "rejected",
+      "code": "INVALID_QUANTITY",
+      "message": "La unidad cajon admite hasta 0 decimales.",
+      "retryable": false
+    },
+    "accepted_with_recalculated_total": {
+      "operation_id": "a87ff679-a2f3-4e71-9181-a67b7542b009",
+      "command": "create_sale",
+      "entity_id": "eccbc87e-4b5c-4e2f-a2f6-1c1b2c3d0010",
+      "status": "accepted",
+      "server_version": 1,
+      "total_clp": 120000,
+      "warnings": [{ "code": "TOTAL_RECALCULATED", "client_value": 119999, "server_value": 120000 }]
+    }
+  },
+  "more_commands": {
+    "reverse_document": {
+      "operation_id": "c4ca4238-a0b9-4382-8dcc-509a6f750011",
+      "schema_version": 1,
+      "command": "reverse_document",
+      "entity_id": "c81e728d-9d4c-4f63-9e0a-1a2b3c4d0012",
+      "base_version": 0,
+      "depends_on": [],
+      "payload": { "document_id": "b4d27ebf-28be-4dca-b786-87034a089e6d", "reason": "Precio mal digitado", "occurred_on": "2026-11-27" }
+    },
+    "replacement_sale": {
+      "operation_id": "e4da3b7f-bbce-4345-9777-2b0674a30013",
+      "schema_version": 1,
+      "command": "create_sale",
+      "entity_id": "1679091c-5a88-4faf-9fb1-a1b2c3d40014",
+      "base_version": 0,
+      "depends_on": ["c4ca4238-a0b9-4382-8dcc-509a6f750011"],
+      "payload": {
+        "occurred_on": "2026-11-26",
+        "replaces_id": "b4d27ebf-28be-4dca-b786-87034a089e6d",
+        "tax_treatment": "not_specified",
+        "source": "web",
+        "lines": [{ "product_id": "10000000-0000-4000-8000-000000000001", "quantity": "200", "unit": "kg", "unit_price_clp": "580" }]
+      }
+    },
+    "reverse_settlement": {
+      "operation_id": "8e296a06-7a37-4d1f-8f3c-1a2b3c4d0015",
+      "schema_version": 1,
+      "command": "reverse_settlement",
+      "entity_id": "a87ff679-a2f3-4e71-9181-a67b7542b016",
+      "base_version": 0,
+      "depends_on": [],
+      "payload": { "settlement_id": "c9f0f895-fb98-4b91-a5b0-2e3f4a5b0004", "reason": "Cobro duplicado" }
+    },
+    "delete_contact": {
+      "operation_id": "1f0e3dad-9990-4345-8c2e-1a2b3c4d0017",
+      "schema_version": 1,
+      "command": "delete_contact",
+      "entity_id": "368860f5-7386-481b-aec2-df18f2d0be70",
+      "base_version": 1,
+      "depends_on": [],
+      "payload": {}
+    },
+    "record_harvest": {
+      "operation_id": "98f13708-2101-4f0b-a62e-1a2b3c4d0018",
+      "schema_version": 1,
+      "command": "record_harvest",
+      "entity_id": "3c59dc04-8e88-4e2f-9a7c-1a2b3c4d0019",
+      "base_version": 0,
+      "depends_on": [],
+      "payload": { "product_id": "10000000-0000-4000-8000-000000000001", "quantity": "550", "unit": "kg", "occurred_on": "2026-11-24", "quality": "Primera", "lot_code": "DEMO-TOM-02" }
+    },
+    "record_stock_movement": {
+      "operation_id": "b6d767d2-f8ed-4e2f-9a7c-1a2b3c4d0020",
+      "schema_version": 1,
+      "command": "record_stock_movement",
+      "entity_id": "37693cfc-7480-4e2f-9a7c-1a2b3c4d0021",
+      "base_version": 0,
+      "depends_on": [],
+      "payload": { "product_id": "10000000-0000-4000-8000-000000000001", "kind": "loss", "quantity": "12.5", "unit": "kg", "occurred_on": "2026-11-25", "note": "Daño por lluvia DEMO" }
+    }
+  }
+}

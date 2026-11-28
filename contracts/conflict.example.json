@@ -1,0 +1,58 @@
+{
+  "_comment": "Ejemplos FICTICIOS de resultados 'conflict' de sync_push (15.4). Las respuestas incluyen solo campos que el usuario puede leer (miembro de la misma organización). Cada conflicto queda además como fila en public.sync_conflicts (legible por RLS para miembros) y se marca resuelto con public.resolve_sync_conflict(p_conflict_id, p_resolution). La corrección se envía como comando NUEVO con operation_id nuevo y base_version = server_version.",
+  "version_conflict": {
+    "operation_id": "78027086-207e-47db-982c-3fb8f21b7868",
+    "command": "upsert_contact",
+    "entity_id": "368860f5-7386-481b-aec2-df18f2d0be70",
+    "status": "conflict",
+    "code": "VERSION_CONFLICT",
+    "message": "Este contacto cambió en otro dispositivo. Revisa ambas versiones.",
+    "base_version": 2,
+    "server_version": 3,
+    "server_data": {
+      "id": "368860f5-7386-481b-aec2-df18f2d0be70",
+      "organization_id": "d0000000-0000-4000-8000-000000000002",
+      "name": "Cliente DEMO Vega Central",
+      "phone": "+56 9 0000 0000",
+      "notes": null,
+      "version": 3,
+      "deleted_at": null,
+      "device_id": "19a9981d-55b6-4dfe-b3bd-c5782c89b7a1",
+      "created_at_server": "2026-11-20T12:00:00+00:00",
+      "updated_at_server": "2026-11-26T17:59:00+00:00"
+    },
+    "conflict_id": "0b0b6d1e-6a43-4f43-9d5b-1c6a0f0c0001",
+    "retryable": false
+  },
+  "settlement_exceeds_balance": {
+    "operation_id": "6f4922f4-5568-4161-8f0b-1a2b3c4d0002",
+    "command": "create_settlement",
+    "entity_id": "c9f0f895-fb98-4b91-a5b0-2e3f4a5b0004",
+    "status": "conflict",
+    "code": "SETTLEMENT_EXCEEDS_BALANCE",
+    "message": "El abono de $80000 supera el saldo pendiente ($20000). Quedó en revisión y no se suma a los saldos.",
+    "server_version": 1,
+    "settlement_status": "in_review",
+    "balance_clp": 20000,
+    "conflict_id": "0b0b6d1e-6a43-4f43-9d5b-1c6a0f0c0002",
+    "retryable": false
+  },
+  "sync_conflicts_row": {
+    "id": "0b0b6d1e-6a43-4f43-9d5b-1c6a0f0c0001",
+    "organization_id": "d0000000-0000-4000-8000-000000000002",
+    "operation_id": "78027086-207e-47db-982c-3fb8f21b7868",
+    "conflict_kind": "version_conflict",
+    "entity": "contacts",
+    "entity_id": "368860f5-7386-481b-aec2-df18f2d0be70",
+    "base_version": 2,
+    "server_version": 3,
+    "local_payload": { "name": "Cliente DEMO Vega (teléfono B)", "phone": "+56 9 0000 0002", "deleted": false },
+    "server_payload": { "name": "Cliente DEMO Vega Central", "version": 3 },
+    "status": "open",
+    "resolution": null,
+    "resolved_by": null,
+    "resolved_at": null,
+    "device_id": "2c1e4b7a-0000-4000-8000-00000000000b",
+    "created_at": "2026-11-26T18:00:00+00:00"
+  }
+}

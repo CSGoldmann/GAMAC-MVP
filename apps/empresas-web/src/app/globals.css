@@ -1,0 +1,153 @@
+@import 'tailwindcss';
+
+/* Identidad visual común de HortiNexo (nombre provisional) — igual en las tres experiencias. */
+@theme {
+  --color-leaf: #2f6b3a;
+  --color-leaf-hover: #25562e;
+  --color-leaf-soft: #e8f0e6;
+  --color-tomato: #c8553d;
+  --color-tomato-soft: #f8e7e2;
+  --color-canvas: #faf8f3;
+  --color-surface: #ffffff;
+  --color-ink: #1f2a1f;
+  --color-ink-2: #5b665b;
+  --color-line: #e3e0d6;
+  --color-ok: #2f6b3a;
+  --color-warn: #b7791f;
+  --color-warn-soft: #fbf1df;
+  --color-warn-ink: #6b4510;
+  --color-err: #b42318;
+  --color-err-soft: #fbe9e7;
+
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-tomato);
+    outline-offset: 2px;
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.5rem 1.1rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: background-color 120ms, border-color 120ms;
+  }
+  .btn:disabled,
+  .btn[aria-disabled='true'] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--color-leaf);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-leaf-hover);
+  }
+  .btn-secondary {
+    background: var(--color-surface);
+    color: var(--color-leaf);
+    border-color: var(--color-leaf);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--color-leaf-soft);
+  }
+  .btn-danger {
+    background: var(--color-surface);
+    color: var(--color-err);
+    border-color: var(--color-err);
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: var(--color-err-soft);
+  }
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+  }
+  .field-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  .field-hint {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--color-ink-2);
+    margin-bottom: 0.35rem;
+  }
+  .input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border: 1.5px solid #9aa39a;
+    border-radius: 0.5rem;
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+  .input[aria-invalid='true'] {
+    border-color: var(--color-err);
+  }
+  .field-error {
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+    color: var(--color-err);
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
+    font-weight: 600;
+  }
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .data-table th,
+  .data-table td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .data-table thead th {
+    background: var(--color-canvas);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .data-table caption {
+    text-align: left;
+    padding-bottom: 0.5rem;
+    color: var(--color-ink-2);
+  }
+}

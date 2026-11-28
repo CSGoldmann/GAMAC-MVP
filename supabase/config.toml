@@ -1,0 +1,33 @@
+# Configuración mínima de Supabase CLI para HortiNexo (nombre provisional) · GAMAC.
+# Las migraciones viven en supabase/migrations y el seed en supabase/seed.sql.
+project_id = "hortinexo"
+
+[api]
+enabled = true
+port = 54321
+# Solo public se expone por la Data API; el schema private queda interno.
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000", "http://localhost:3001"]
+jwt_expiry = 3600
+enable_signup = true
+
+[auth.email]
+# Entorno local. Los usuarios DEMO se crean con scripts/create-demo-users.mjs (app_metadata.demo);
+# demo_reset ignora cuentas autorregistradas con el email demo. En un proyecto hosted de
+# demostración conviene desactivar el registro público o exigir confirmación de email.
+enable_signup = true
+enable_confirmations = false

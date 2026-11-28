@@ -1,0 +1,6 @@
+packages:
+  - "packages/*"
+  - "apps/productor-web"
+  - "apps/empresas-web"
+  - "supabase/tests"
+# apps/mobile queda FUERA del workspace: debe ser autocontenido para Expo Snack (usa npm).

@@ -1,0 +1,4 @@
+﻿"Fecha","ID region","Region","Mercado","Subsector","Producto","Variedad / Tipo","Calidad","Unidad de comercializacion","Origen","Volumen","Precio minimo","Precio maximo","Precio medio","Moneda"
+"2026-11-16","13","Región Metropolitana de Santiago","Mercado FIXTURE DE PRUEBA (no son precios reales)","Hortalizas y tubérculos","Tomate","Larga vida","Primera","$/caja 18 kilos","Región FIXTURE","100","1000,0000","2000,0000","1500,0000","CLP"
+"2026-11-16","13","Región Metropolitana de Santiago","Mercado FIXTURE DE PRUEBA (no son precios reales)","Hortalizas y tubérculos","Lechuga","Escarola","Primera","$/caja 18 unidades","Región FIXTURE","50","3000,0000","3000,0000","3000,0000","CLP"
+"2026-11-16","13","Región Metropolitana de Santiago","Mercado FIXTURE DE PRUEBA (no son precios reales)","Hortalizas y tubérculos","Tomate","Larga vida","Segunda","$/caja 18 kilos","Región FIXTURE","80","800,0000","1200,0000","1000,0000","CLP"
