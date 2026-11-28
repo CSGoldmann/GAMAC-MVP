@@ -1,0 +1,3 @@
+# Los CSV (ODEPA y fixtures) se guardan byte a byte: su sha256 está documentado y probado.
+*.csv -text
+*.csv.gz binary
