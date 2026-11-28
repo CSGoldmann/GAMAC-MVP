@@ -7,6 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "setup:all": "pnpm install && npm --prefix apps/mobile ci",
     "test": "pnpm -r --if-present test",
     "test:domain": "pnpm --filter @hortinexo/domain test",
     "test:db": "pnpm --filter @hortinexo/db-tests test",

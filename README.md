@@ -46,8 +46,9 @@ docs/                 Implementación, despliegue, guion de demo y estado de ent
 ## Comandos
 
 ```sh
-pnpm install                       # dependencias del workspace (webs, dominio, pruebas de base)
+pnpm setup:all                     # pnpm install + npm ci en apps/mobile (la app está fuera del workspace)
 pnpm test                          # dominio (vitest) + base de datos y contratos de las apps (PGlite)
+                                   # (la prueba de contrato móvil necesita apps/mobile/node_modules: usa setup:all)
 pnpm test:domain | pnpm test:db    # por separado
 pnpm --filter productor-web dev    # http://localhost:3000 (copiar .env.example a .env.local antes)
 pnpm --filter empresas-web dev     # http://localhost:3001
